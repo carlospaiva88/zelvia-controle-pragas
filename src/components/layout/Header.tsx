@@ -11,7 +11,7 @@ export function Header() {
         <a
           aria-label="Ir para o início da página"
           className="site-header__brand"
-          href="#inicio"
+          href="/#inicio"
         >
           <Logo />
         </a>
