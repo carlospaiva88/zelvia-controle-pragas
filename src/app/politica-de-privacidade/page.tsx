@@ -7,8 +7,18 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade",
+
   description:
     "Informações sobre o tratamento de dados na landing page demonstrativa da Zelvia Controle de Pragas.",
+
+  alternates: {
+    canonical: "/politica-de-privacidade",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function PrivacyPolicyPage() {

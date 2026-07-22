@@ -10,11 +10,13 @@ import { QuoteRequest } from "@/components/sections/QuoteRequest";
 import { SafetyGuidance } from "@/components/sections/SafetyGuidance";
 import { Services } from "@/components/sections/Services";
 import { TrustBar } from "@/components/sections/TrustBar";
+import { StructuredData } from "@/components/seo/StructuredData";
 import { FloatingWhatsapp } from "@/components/ui/FloatingWhatsapp";
 
 export default function Home() {
   return (
     <>
+      <StructuredData />
       <Header />
 
       <main id="conteudo-principal">
