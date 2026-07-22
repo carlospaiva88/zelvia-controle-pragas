@@ -3,7 +3,24 @@ import { services } from "@/data/landing";
 
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import {
+  PestIcon,
+  type PestIconName,
+} from "@/components/ui/PestIcon";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+
+type ServiceNumber = (typeof services)[number]["number"];
+
+const serviceIconByNumber: Record<
+  ServiceNumber,
+  PestIconName
+> = {
+  "01": "cockroach",
+  "02": "rodent",
+  "03": "termite",
+  "04": "ant",
+  "05": "tick",
+};
 
 const featuredService = services[0];
 const remainingServices = services.slice(1);
@@ -21,7 +38,10 @@ export function Services() {
 
           <div className="services__heading-note">
             <span>Atendimento</span>
-            <strong>Residencial, empresarial e condominial</strong>
+
+            <strong>
+              Residencial, empresarial e condominial
+            </strong>
           </div>
         </div>
 
@@ -38,6 +58,13 @@ export function Services() {
             </div>
 
             <div className="services-feature__content">
+              <span className="services-feature__service-icon">
+                <PestIcon
+                  title="Desinsetização"
+                  type="cockroach"
+                />
+              </span>
+
               <h3>{featuredService.title}</h3>
               <p>{featuredService.description}</p>
             </div>
@@ -54,34 +81,41 @@ export function Services() {
               </div>
             </div>
 
-            <div aria-hidden="true" className="services-feature__visual">
-              <span className="services-feature__axis" />
-              <span className="services-feature__circle" />
-              <span className="services-feature__point services-feature__point--one" />
-              <span className="services-feature__point services-feature__point--two" />
+            <div
+              aria-hidden="true"
+              className="services-feature__pest-map"
+            >
+              <span className="services-feature__map-line" />
 
-              <svg fill="none" viewBox="0 0 120 120">
-                <path
-                  d="M60 12 99 28v31c0 25.7-15.9 46.8-39 57-23.1-10.2-39-31.3-39-57V28l39-16Z"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                />
+              <span className="services-feature__map-item services-feature__map-item--one">
+                <PestIcon type="ant" />
+              </span>
 
-                <path
-                  d="M39 61.5 53 75l29-35"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2.5"
-                />
-              </svg>
+              <span className="services-feature__map-item services-feature__map-item--two">
+                <PestIcon type="flea" />
+              </span>
+
+              <span className="services-feature__map-item services-feature__map-item--three">
+                <PestIcon type="tick" />
+              </span>
             </div>
           </article>
 
           <div className="services-list">
             {remainingServices.map((service) => (
               <article className="service-row" key={service.title}>
-                <span className="service-row__number">{service.number}</span>
+                <div className="service-row__identity">
+                  <span className="service-row__number">
+                    {service.number}
+                  </span>
+
+                  <span className="service-row__pest-icon">
+                    <PestIcon
+                      title={service.title}
+                      type={serviceIconByNumber[service.number]}
+                    />
+                  </span>
+                </div>
 
                 <div className="service-row__main">
                   <h3>{service.title}</h3>
@@ -93,7 +127,10 @@ export function Services() {
                   <p>{service.context}</p>
                 </div>
 
-                <span aria-hidden="true" className="service-row__arrow">
+                <span
+                  aria-hidden="true"
+                  className="service-row__arrow"
+                >
                   <svg fill="none" viewBox="0 0 24 24">
                     <path
                       d="M5 12h13m-5-5 5 5-5 5"
