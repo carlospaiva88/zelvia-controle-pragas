@@ -177,3 +177,55 @@ export const safetyGuidelines = [
       "Correções em acessos, armazenamento, umidade, resíduos e organização podem complementar o controle realizado.",
   },
 ] as const;
+export const faqItems = [
+  {
+    question: "Quanto custa um serviço de controle de pragas?",
+    answer:
+      "O valor depende do tipo de ocorrência, do tamanho do ambiente, dos pontos afetados, do método indicado e da necessidade de acompanhamento. A avaliação inicial ajuda a definir um orçamento compatível com a situação.",
+  },
+  {
+    question: "É necessário sair do imóvel durante o atendimento?",
+    answer:
+      "Isso depende do procedimento adotado, dos produtos utilizados e das características do ambiente. As orientações de afastamento e retorno devem ser informadas antes da execução do serviço.",
+  },
+  {
+    question: "Crianças e animais precisam ser afastados?",
+    answer:
+      "Em alguns procedimentos, sim. A necessidade e o período de afastamento variam conforme o método e as instruções técnicas. Essas informações devem ser confirmadas durante o planejamento do atendimento.",
+  },
+  {
+    question: "O procedimento possui cheiro?",
+    answer:
+      "O odor pode variar conforme o método e o produto utilizado. A equipe deverá informar previamente as características do procedimento e os cuidados necessários para o ambiente.",
+  },
+  {
+    question: "Quanto tempo dura o atendimento?",
+    answer:
+      "A duração depende do tamanho do imóvel, da quantidade de áreas tratadas, do tipo de ocorrência e do procedimento definido. O tempo estimado deve ser informado após o levantamento da situação.",
+  },
+  {
+    question: "Quando o ambiente poderá ser limpo?",
+    answer:
+      "A limpeza deverá seguir as orientações fornecidas após o atendimento. Realizar a limpeza antes do período indicado pode interferir no procedimento ou gerar exposição desnecessária.",
+  },
+  {
+    question: "O serviço possui garantia?",
+    answer:
+      "As condições de garantia dependem do tipo de serviço, do ambiente, das medidas preventivas e das regras comerciais da empresa contratada. O prazo e os limites devem ser apresentados no orçamento.",
+  },
+  {
+    question: "A Zelvia atende empresas e condomínios?",
+    answer:
+      "Na apresentação demonstrativa, a Zelvia atende residências, condomínios e ambientes empresariais. Cada cliente real deverá confirmar os segmentos e as regiões efetivamente atendidos.",
+  },
+  {
+    question: "Quais regiões são atendidas?",
+    answer:
+      "O projeto demonstrativo apresenta atendimento em Goiânia, Aparecida de Goiânia e Região Metropolitana. A disponibilidade precisa ser confirmada no momento da solicitação.",
+  },
+  {
+    question: "É possível contratar acompanhamento preventivo?",
+    answer:
+      "Sim. Empresas, condomínios e imóveis com recorrência podem avaliar planos periódicos de acompanhamento, conforme o perfil do ambiente e a necessidade operacional.",
+  },
+] as const;
