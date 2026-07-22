@@ -3,14 +3,28 @@ import { safetyGuidelines } from "@/data/landing";
 
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import {
+  OperationalIcon,
+  type OperationalIconName,
+} from "@/components/ui/OperationalIcon";
+
+const guidanceIcons: OperationalIconName[] = [
+  "plan",
+  "care",
+  "service",
+  "prevent",
+];
 
 export function SafetyGuidance() {
   return (
-    <section className="safety-guidance" id="orientacoes">
-      <Container className="safety-guidance__layout">
-        <div className="safety-guidance__introduction">
-          <span className="safety-guidance__eyebrow">
-            Orientação e cuidado
+    <section
+      className="safety-guidance safety-guidance--premium"
+      id="orientacoes"
+    >
+      <Container className="safety-premium__layout">
+        <div className="safety-premium__introduction">
+          <span className="safety-premium__eyebrow">
+            Preparação e cuidados
           </span>
 
           <h2>
@@ -18,17 +32,19 @@ export function SafetyGuidance() {
           </h2>
 
           <p>
-            A preparação e os cuidados posteriores variam conforme o
-            procedimento, o ambiente e as condições identificadas durante a
-            avaliação.
+            Antes do procedimento, a equipe orienta como preparar o espaço,
+            quando retornar ao ambiente e quais cuidados devem ser mantidos
+            depois do serviço.
           </p>
 
-          <div className="safety-guidance__warning">
-            <span aria-hidden="true">i</span>
+          <div className="safety-premium__notice">
+            <span className="safety-premium__notice-icon">
+              <OperationalIcon type="care" />
+            </span>
 
             <p>
-              As instruções definitivas devem ser fornecidas pelo profissional
-              responsável após a análise da situação.
+              As orientações definitivas dependem do método, do ambiente e das
+              condições identificadas durante a avaliação.
             </p>
           </div>
 
@@ -42,33 +58,44 @@ export function SafetyGuidance() {
           </Button>
         </div>
 
-        <div className="safety-guidance__content">
-          <div className="safety-guidance__content-header">
-            <span>Protocolo informativo</span>
-            <span>04 pontos essenciais</span>
+        <div className="safety-premium__content">
+          <div className="safety-premium__content-header">
+            <span>Cuidados essenciais</span>
+            <span>Antes, durante e depois</span>
           </div>
 
-          <div className="safety-guidance__list">
-            {safetyGuidelines.map((guideline) => (
+          <div className="safety-premium__grid">
+            {safetyGuidelines.map((guideline, index) => (
               <article
-                className="safety-guideline"
+                className="safety-premium__card"
                 key={guideline.number}
               >
-                <span className="safety-guideline__number">
-                  {guideline.number}
-                </span>
+                <div className="safety-premium__card-header">
+                  <span className="safety-premium__card-number">
+                    {guideline.number}
+                  </span>
 
-                <div>
-                  <h3>{guideline.title}</h3>
-                  <p>{guideline.description}</p>
+                  <span className="safety-premium__card-icon">
+                    <OperationalIcon
+                      title={guideline.title}
+                      type={guidanceIcons[index]}
+                    />
+                  </span>
                 </div>
 
-                <span
-                  aria-hidden="true"
-                  className="safety-guideline__marker"
-                />
+                <h3>{guideline.title}</h3>
+                <p>{guideline.description}</p>
               </article>
             ))}
+          </div>
+
+          <div className="safety-premium__footer">
+            <span aria-hidden="true" />
+
+            <p>
+              Crianças, animais, utensílios e áreas de circulação devem ser
+              considerados durante o planejamento do atendimento.
+            </p>
           </div>
         </div>
       </Container>

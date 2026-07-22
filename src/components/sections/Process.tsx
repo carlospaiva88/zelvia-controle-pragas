@@ -1,54 +1,90 @@
 import { Container } from "@/components/ui/Container";
+import {
+  OperationalIcon,
+  type OperationalIconName,
+} from "@/components/ui/OperationalIcon";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { processSteps } from "@/data/landing";
 
+const processIcons: OperationalIconName[] = [
+  "contact",
+  "inspect",
+  "inspect",
+  "plan",
+  "service",
+  "repeat",
+];
+
+const processPhases = [
+  "Entendimento",
+  "Entendimento",
+  "Avaliação",
+  "Planejamento",
+  "Execução",
+  "Continuidade",
+];
+
 export function Process() {
   return (
-    <section className="process" id="processo">
-      <Container className="process__layout">
-        <div className="process__introduction">
+    <section className="process process--premium" id="processo">
+      <Container>
+        <div className="process-premium__heading">
           <SectionHeader
-            description="Um atendimento profissional precisa ser compreensível desde o primeiro contato. Cada etapa possui um objetivo e prepara a próxima decisão."
+            description="Cada etapa prepara a próxima decisão, reduz dúvidas e organiza o atendimento desde o primeiro contato."
             eyebrow="Como funciona"
-            title="Um processo claro do contato ao acompanhamento."
+            title="Uma jornada clara do contato ao acompanhamento."
           />
 
-          <div className="process__summary">
+          <div className="process-premium__summary">
             <span>Fluxo Zelvia</span>
 
             <strong>
-              Avaliação, planejamento e orientação em uma jornada organizada.
+              6 etapas organizadas para compreender, planejar e acompanhar.
             </strong>
-
-            <div className="process__summary-status">
-              <span aria-hidden="true" />
-              Procedimento definido conforme o ambiente
-            </div>
           </div>
         </div>
 
-        <ol className="process__steps">
+        <ol className="process-premium__timeline">
           {processSteps.map((step, index) => (
-            <li className="process-step" key={step.number}>
-              <div className="process-step__axis">
-                <span className="process-step__number">{step.number}</span>
+            <li
+              className="process-premium__step"
+              key={step.number}
+            >
+              <span className="process-premium__number">
+                {step.number}
+              </span>
 
-                {index < processSteps.length - 1 ? (
-                  <span aria-hidden="true" className="process-step__line" />
-                ) : null}
+              <span className="process-premium__icon">
+                <OperationalIcon
+                  title={step.title}
+                  type={processIcons[index]}
+                />
+              </span>
+
+              <div className="process-premium__content">
+                <span className="process-premium__phase">
+                  {processPhases[index]}
+                </span>
+
+                <h3>{step.title}</h3>
               </div>
 
-              <article className="process-step__content">
-                <div>
-                  <span className="process-step__detail">{step.detail}</span>
-                  <h3>{step.title}</h3>
-                </div>
-
+              <div className="process-premium__description">
                 <p>{step.description}</p>
-              </article>
+                <span>{step.detail}</span>
+              </div>
             </li>
           ))}
         </ol>
+
+        <div className="process-premium__closing">
+          <span aria-hidden="true" />
+
+          <p>
+            O procedimento é definido conforme os sinais encontrados, as
+            características do ambiente e as orientações necessárias.
+          </p>
+        </div>
       </Container>
     </section>
   );
