@@ -3,47 +3,64 @@
 import type { FormEvent } from "react";
 
 import { siteConfig } from "@/config/site";
+import {
+  buildQuoteMessage,
+  buildWhatsappUrl,
+} from "@/utils/quote";
 
-function getFormValue(formData: FormData, field: string): string {
+function getFormValue(
+  formData: FormData,
+  field: string,
+): string {
   return String(formData.get(field) ?? "").trim();
 }
 
 export function QuoteForm() {
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(
+    event: FormEvent<HTMLFormElement>,
+  ) {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
 
-    const name = getFormValue(formData, "name");
-    const phone = getFormValue(formData, "phone");
-    const location = getFormValue(formData, "location");
-    const propertyType = getFormValue(formData, "propertyType");
-    const problem = getFormValue(formData, "problem");
-    const preferredPeriod = getFormValue(formData, "preferredPeriod");
+    const message = buildQuoteMessage({
+      name: getFormValue(formData, "name"),
+      phone: getFormValue(formData, "phone"),
+      location: getFormValue(formData, "location"),
+      propertyType: getFormValue(
+        formData,
+        "propertyType",
+      ),
+      problem: getFormValue(formData, "problem"),
+      preferredPeriod: getFormValue(
+        formData,
+        "preferredPeriod",
+      ),
+    });
 
-    const message = [
-      "Olá! Acessei o site da Zelvia e gostaria de solicitar uma avaliação.",
-      "",
-      `Nome: ${name}`,
-      `Telefone: ${phone}`,
-      `Cidade ou bairro: ${location}`,
-      `Tipo de imóvel: ${propertyType}`,
-      `Situação observada: ${problem}`,
-      `Melhor período para contato: ${preferredPeriod || "Não informado"}`,
-    ].join("\n");
+    const url = buildWhatsappUrl(
+      siteConfig.contact.whatsappNumber,
+      message,
+    );
 
-    const url = `https://wa.me/${
-      siteConfig.contact.whatsappNumber
-    }?text=${encodeURIComponent(message)}`;
-
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open(
+      url,
+      "_blank",
+      "noopener,noreferrer",
+    );
   }
 
   return (
-    <form className="quote-form" onSubmit={handleSubmit}>
+    <form
+      className="quote-form"
+      onSubmit={handleSubmit}
+    >
       <div className="quote-form__heading">
         <span>Solicitação inicial</span>
-        <strong>Conte brevemente o que está acontecendo.</strong>
+
+        <strong>
+          Conte brevemente o que está acontecendo.
+        </strong>
       </div>
 
       <div className="quote-form__grid">
@@ -87,21 +104,46 @@ export function QuoteForm() {
         <label className="form-field">
           <span>Tipo de imóvel</span>
 
-          <select defaultValue="" name="propertyType" required>
+          <select
+            defaultValue=""
+            name="propertyType"
+            required
+          >
             <option disabled value="">
               Selecione
             </option>
 
-            <option value="Casa">Casa</option>
-            <option value="Apartamento">Apartamento</option>
-            <option value="Condomínio">Condomínio</option>
-            <option value="Comércio">Comércio</option>
+            <option value="Casa">
+              Casa
+            </option>
+
+            <option value="Apartamento">
+              Apartamento
+            </option>
+
+            <option value="Condomínio">
+              Condomínio
+            </option>
+
+            <option value="Comércio">
+              Comércio
+            </option>
+
             <option value="Restaurante ou cozinha">
               Restaurante ou cozinha
             </option>
-            <option value="Escritório">Escritório</option>
-            <option value="Depósito ou galpão">Depósito ou galpão</option>
-            <option value="Outro ambiente">Outro ambiente</option>
+
+            <option value="Escritório">
+              Escritório
+            </option>
+
+            <option value="Depósito ou galpão">
+              Depósito ou galpão
+            </option>
+
+            <option value="Outro ambiente">
+              Outro ambiente
+            </option>
           </select>
         </label>
 
@@ -119,23 +161,41 @@ export function QuoteForm() {
         <label className="form-field form-field--full">
           <span>Melhor período para contato</span>
 
-          <select defaultValue="" name="preferredPeriod">
-            <option value="">Sem preferência</option>
-            <option value="Manhã">Manhã</option>
-            <option value="Tarde">Tarde</option>
-            <option value="Noite">Noite</option>
+          <select
+            defaultValue=""
+            name="preferredPeriod"
+          >
+            <option value="">
+              Sem preferência
+            </option>
+
+            <option value="Manhã">
+              Manhã
+            </option>
+
+            <option value="Tarde">
+              Tarde
+            </option>
+
+            <option value="Noite">
+              Noite
+            </option>
           </select>
         </label>
       </div>
 
       <div className="quote-form__footer">
         <p>
-          Ao continuar, as informações serão adicionadas à mensagem que você
-          enviará pelo WhatsApp. Este formulário não armazena os dados em banco
-          de dados.
+          Ao continuar, as informações serão
+          adicionadas à mensagem que você enviará
+          pelo WhatsApp. Este formulário não
+          armazena os dados em banco de dados.
         </p>
 
-        <button className="button button--primary button--lg" type="submit">
+        <button
+          className="button button--primary button--lg"
+          type="submit"
+        >
           <span>Preparar solicitação</span>
 
           <svg

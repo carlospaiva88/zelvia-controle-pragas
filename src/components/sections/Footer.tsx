@@ -2,6 +2,7 @@ import { siteConfig } from "@/config/site";
 
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
+import Link from "next/link";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -11,9 +12,9 @@ export function Footer() {
       <Container>
         <div className="site-footer__main">
           <div className="site-footer__brand">
-            <a aria-label="Ir para o início" href="/#inicio">
+            <Link aria-label="Ir para o início" href="/#inicio">
               <Logo />
-            </a>
+            </Link>
 
             <p>
               Proteção técnica para residências, empresas e condomínios em
@@ -35,7 +36,7 @@ export function Footer() {
                 </a>
               ))}
 
-              <a href="/#orcamento">Solicitar avaliação</a>
+              <Link href="/#orcamento">Solicitar avaliação</Link>
             </nav>
           </div>
 
@@ -67,13 +68,13 @@ export function Footer() {
           <div>
             <a href="/politica-de-privacidade">Política de privacidade</a>
 
-            <a
+            <Link
               href="https://estilo-digital.vercel.app/"
               rel="noreferrer"
               target="_blank"
             >
               Criado pela Estilo Digital
-            </a>
+            </Link>
           </div>
         </div>
       </Container>
