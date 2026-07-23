@@ -4,12 +4,15 @@ export function FloatingWhatsapp() {
   return (
     <a
       aria-label="Solicitar avaliação pelo WhatsApp"
-      className="floating-whatsapp"
+      className="floating-whatsapp floating-whatsapp--premium"
       href={siteConfig.contact.whatsappUrl}
       rel="noreferrer"
       target="_blank"
     >
-      <span aria-hidden="true" className="floating-whatsapp__icon">
+      <span
+        aria-hidden="true"
+        className="floating-whatsapp__icon"
+      >
         <svg fill="none" viewBox="0 0 28 28">
           <path
             d="M14 3.5a10.3 10.3 0 0 0-8.9 15.5L3.5 24.5l5.7-1.5A10.4 10.4 0 1 0 14 3.5Z"
@@ -27,9 +30,14 @@ export function FloatingWhatsapp() {
       </span>
 
       <span className="floating-whatsapp__text">
-        <small>Precisa de atendimento?</small>
-        <strong>Fale pelo WhatsApp</strong>
+        <small>Atendimento e orçamento</small>
+        <strong>Falar pelo WhatsApp</strong>
       </span>
+
+      <span
+        aria-hidden="true"
+        className="floating-whatsapp-premium__indicator"
+      />
     </a>
   );
 }

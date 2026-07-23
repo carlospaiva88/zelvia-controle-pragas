@@ -52,144 +52,174 @@ export function QuoteForm() {
 
   return (
     <form
-      className="quote-form"
+      aria-describedby="quote-form-data-note"
+      className="quote-form quote-form--premium"
       onSubmit={handleSubmit}
     >
-      <div className="quote-form__heading">
-        <span>Solicitação inicial</span>
+      <div className="quote-form-premium__heading">
+        <div>
+          <span>Solicitação inicial</span>
 
-        <strong>
-          Conte brevemente o que está acontecendo.
-        </strong>
+          <strong>
+            Conte brevemente o que está acontecendo.
+          </strong>
+        </div>
+
+        <span className="quote-form-premium__status">
+          Formulário rápido
+        </span>
       </div>
 
-      <div className="quote-form__grid">
-        <label className="form-field">
-          <span>Nome</span>
+      <fieldset className="quote-form-premium__fieldset">
+        <legend className="quote-form-premium__legend">
+          <span className="quote-form-premium__legend-number">
+            01
+          </span>
 
-          <input
-            autoComplete="name"
-            name="name"
-            placeholder="Como podemos chamar você?"
-            required
-            type="text"
-          />
-        </label>
+          <span className="quote-form-premium__legend-copy">
+            <strong>Seus dados</strong>
+            <small>Informações para o primeiro contato</small>
+          </span>
+        </legend>
 
-        <label className="form-field">
-          <span>Telefone</span>
+        <div className="quote-form-premium__grid">
+          <label className="form-field">
+            <span>Nome</span>
 
-          <input
-            autoComplete="tel"
-            inputMode="tel"
-            name="phone"
-            placeholder="(62) 99999-9999"
-            required
-            type="tel"
-          />
-        </label>
+            <input
+              autoComplete="name"
+              maxLength={80}
+              name="name"
+              placeholder="Como podemos chamar você?"
+              required
+              type="text"
+            />
+          </label>
 
-        <label className="form-field">
-          <span>Cidade ou bairro</span>
+          <label className="form-field">
+            <span>Telefone</span>
 
-          <input
-            autoComplete="address-level2"
-            name="location"
-            placeholder="Informe sua região"
-            required
-            type="text"
-          />
-        </label>
+            <input
+              autoComplete="tel"
+              inputMode="tel"
+              maxLength={24}
+              name="phone"
+              placeholder="(62) 99999-9999"
+              required
+              type="tel"
+            />
+          </label>
 
-        <label className="form-field">
-          <span>Tipo de imóvel</span>
+          <label className="form-field form-field--full">
+            <span>Cidade ou bairro</span>
 
-          <select
-            defaultValue=""
-            name="propertyType"
-            required
-          >
-            <option disabled value="">
-              Selecione
-            </option>
+            <input
+              autoComplete="address-level2"
+              maxLength={120}
+              name="location"
+              placeholder="Informe a região do atendimento"
+              required
+              type="text"
+            />
+          </label>
+        </div>
+      </fieldset>
 
-            <option value="Casa">
-              Casa
-            </option>
+      <fieldset className="quote-form-premium__fieldset">
+        <legend className="quote-form-premium__legend">
+          <span className="quote-form-premium__legend-number">
+            02
+          </span>
 
-            <option value="Apartamento">
-              Apartamento
-            </option>
+          <span className="quote-form-premium__legend-copy">
+            <strong>Ambiente e situação</strong>
+            <small>Ajude a equipe a compreender o cenário</small>
+          </span>
+        </legend>
 
-            <option value="Condomínio">
-              Condomínio
-            </option>
+        <div className="quote-form-premium__grid">
+          <label className="form-field form-field--full">
+            <span>Tipo de imóvel</span>
 
-            <option value="Comércio">
-              Comércio
-            </option>
+            <select
+              defaultValue=""
+              name="propertyType"
+              required
+            >
+              <option disabled value="">
+                Selecione o ambiente
+              </option>
 
-            <option value="Restaurante ou cozinha">
-              Restaurante ou cozinha
-            </option>
+              <option value="Casa">Casa</option>
+              <option value="Apartamento">Apartamento</option>
+              <option value="Condomínio">Condomínio</option>
+              <option value="Comércio">Comércio</option>
 
-            <option value="Escritório">
-              Escritório
-            </option>
+              <option value="Restaurante ou cozinha">
+                Restaurante ou cozinha
+              </option>
 
-            <option value="Depósito ou galpão">
-              Depósito ou galpão
-            </option>
+              <option value="Escritório">
+                Escritório
+              </option>
 
-            <option value="Outro ambiente">
-              Outro ambiente
-            </option>
-          </select>
-        </label>
+              <option value="Depósito ou galpão">
+                Depósito ou galpão
+              </option>
 
-        <label className="form-field form-field--full">
-          <span>O que você observou?</span>
+              <option value="Outro ambiente">
+                Outro ambiente
+              </option>
+            </select>
+          </label>
 
-          <textarea
-            name="problem"
-            placeholder="Descreva os sinais, os locais afetados e há quanto tempo percebeu o problema."
-            required
-            rows={5}
-          />
-        </label>
+          <label className="form-field form-field--full">
+            <span>O que você observou?</span>
 
-        <label className="form-field form-field--full">
-          <span>Melhor período para contato</span>
+            <textarea
+              maxLength={1000}
+              name="problem"
+              placeholder="Descreva os sinais, os locais afetados e há quanto tempo percebeu o problema."
+              required
+              rows={5}
+            />
+          </label>
+        </div>
+      </fieldset>
 
-          <select
-            defaultValue=""
-            name="preferredPeriod"
-          >
-            <option value="">
-              Sem preferência
-            </option>
+      <fieldset className="quote-form-premium__fieldset">
+        <legend className="quote-form-premium__legend">
+          <span className="quote-form-premium__legend-number">
+            03
+          </span>
 
-            <option value="Manhã">
-              Manhã
-            </option>
+          <span className="quote-form-premium__legend-copy">
+            <strong>Disponibilidade</strong>
+            <small>Uma preferência para o retorno</small>
+          </span>
+        </legend>
 
-            <option value="Tarde">
-              Tarde
-            </option>
+        <div className="quote-form-premium__grid">
+          <label className="form-field form-field--full">
+            <span>Melhor período para contato</span>
 
-            <option value="Noite">
-              Noite
-            </option>
-          </select>
-        </label>
-      </div>
+            <select
+              defaultValue=""
+              name="preferredPeriod"
+            >
+              <option value="">Sem preferência</option>
+              <option value="Manhã">Manhã</option>
+              <option value="Tarde">Tarde</option>
+              <option value="Noite">Noite</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
 
-      <div className="quote-form__footer">
-        <p>
-          Ao continuar, as informações serão
-          adicionadas à mensagem que você enviará
-          pelo WhatsApp. Este formulário não
-          armazena os dados em banco de dados.
+      <div className="quote-form-premium__footer">
+        <p id="quote-form-data-note">
+          Ao continuar, as informações serão adicionadas à mensagem que você
+          enviará pelo WhatsApp. Revise o conteúdo antes do envio.
         </p>
 
         <button
