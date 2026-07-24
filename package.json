@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "audit:prod": "npm audit --omit=dev",
     "audit:ci": "npm audit --audit-level=high",
-    "check": "npm run test && npm run lint && npm run typecheck && npm run build"
+    "check": "npm run test && npm run lint && npm run typecheck && npm run build",
+    "release:check": "npm run check && npm run audit:ci"
   },
   "dependencies": {
     "next": "^16.2.11",
